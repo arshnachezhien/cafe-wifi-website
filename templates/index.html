@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafe & WiFi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav>
+        <h2>Cafe & WiFi ☕</h2>
+        <div>
+            <a href="/">Home</a>
+            <a href="#cafes">Explore Cafes</a>
+            <a href="#about">About</a>
+            <a href="/add">Suggest a Cafe</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Find Your Perfect Cafe</h1>
+        <p>Discover cosy cafes with great coffee and reliable WiFi.</p>
+        <a href="#cafes" class="explore-button">Explore Cafes</a>
+    </section>
+
+    <section id="cafes">
+    <h2>Discover Our Cafes</h2>
+    <form method="GET" action="/">
+        <input
+            type="text"
+            name="search"
+            placeholder="Search by cafe name or city..."
+        >
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="cafe-container">
+{% if cafes %}
+    {% for cafe in cafes %}
+
+    <div class="cafe-card">
+        <img src="{{ cafe.image }}" alt="{{ cafe.name }}">
+
+        <h3>{{ cafe.name }}</h3>
+        <p>📍 {{ cafe.location }}</p>
+        <p>☕ Coffee: ₹{{ cafe.coffee_price }}</p>
+        <p>📶 WiFi: {{ cafe.wifi }}</p>
+    </div>
+
+    {% endfor %}
+    {% else %}
+        <p>No cafes found. Try another search!</p>
+{% endif %}
+
+</div>
+</section>
+
+    <section id="about">
+        <h2>About Us</h2>
+        <p>Your guide to finding the perfect place to work, relax and enjoy coffee.</p>
+    </section>
+    <footer>
+        <p>© 2026 Cafe & WiFi | Made with ☕ and ❤️</p>
+    </footer>
+
+</body>
+</html>
