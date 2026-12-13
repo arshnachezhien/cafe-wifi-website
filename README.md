@@ -66,7 +66,3 @@ CafeWifiWebsite/
 ## Note
 
 This project was created as a Python learning project. The cafe listings are sample data.
-
-## Author
-
-Created as part of the 100 Days of Code Python course.
