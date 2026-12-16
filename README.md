@@ -24,7 +24,7 @@ A simple Flask-based website that helps users discover cafes and check their WiF
 1. Clone this repository:
 
    ```bash
-   git clone YOUR_REPOSITORY_URL
+  https://github.com/arshnachezhien/cafe-wifi-website.git
    ```
 
 2. Navigate into the project folder:
